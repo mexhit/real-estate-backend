@@ -22,7 +22,7 @@ export class AuthService {
 
     const user = await this.usersService.findByEmail(email);
 
-    if (!user || !user.isActive) {
+    if (!user || !user.isActive || !user.passwordHash) {
       throw new UnauthorizedException('Invalid email or password');
     }
 

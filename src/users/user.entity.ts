@@ -15,8 +15,16 @@ export class User {
   @Column({ unique: true })
   email: string;
 
-  @Column()
-  passwordHash: string;
+  // Null while the User is still pending an accepted Invitation.
+  @Column({ type: 'varchar', nullable: true })
+  passwordHash: string | null;
+
+  // SHA-256 of the single-use Invitation token; the token itself is never stored.
+  @Column({ type: 'varchar', nullable: true, unique: true })
+  inviteTokenHash: string | null;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  inviteExpiresAt: Date | null;
 
   @Column()
   firstName: string;

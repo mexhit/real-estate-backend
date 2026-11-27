@@ -1,8 +1,10 @@
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import { assertProductionConfig } from './config/assert-production-config';
 
 async function bootstrap() {
+  assertProductionConfig();
   const app = await NestFactory.create(AppModule);
   const allowedOrigins = new Set([
     'http://localhost:3010',

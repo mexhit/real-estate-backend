@@ -12,6 +12,7 @@ import { JobsModule } from './jobs/jobs.module';
 import { ExchangeRatesModule } from './exchange-rates/exchange-rates.module';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
+import { RolesGuard } from './auth/roles.guard';
 import { ScheduleModule } from '@nestjs/schedule';
 
 @Module({
@@ -47,6 +48,10 @@ import { ScheduleModule } from '@nestjs/schedule';
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: RolesGuard,
     },
   ],
 })

@@ -7,6 +7,8 @@ export type UserResponse = {
   lastName: string;
   role: UserRole;
   isActive: boolean;
+  status: 'pending' | 'active' | 'deactivated';
+  inviteExpiresAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
 };

@@ -123,3 +123,15 @@ _Avoid_: Rate series, rate graph
 **Sell Rate**:
 The headline rate on the Dashboard: the lek price the user gets when selling one unit of foreign currency. It is the Rate Source's `buy` value, because the Rate Source quotes from the exchanger's side. Rate History plots the Sell Rate.
 _Avoid_: Buy rate (for this value)
+
+**User**:
+A person who can sign in to the application. Users are never self-registered: each one exists because an Admin invited them, except the first Admin, who is created at startup. A User has exactly one Role. A User can be deactivated, which blocks sign-in at once, and reactivated; Users are never deleted. The last active Admin cannot be demoted or deactivated, and no Admin can change their own Role or active state.
+_Avoid_: Account, member, registrant
+
+**Role**:
+What a User may do: `admin` or `user`. An Admin manages Users (inviting, changing Roles, deactivating) and system-wide settings such as the AI Provider; a `user` does everything else. Exactly one Role per User.
+_Avoid_: Permission, access level, group
+
+**Invitation**:
+An Admin's offer of access to one email address, sent to that address as a single-use link. The invitee opens it and chooses their own password, which turns the invitation into a User who can sign in. An Invitation expires after 7 days. An Admin can send it again, which replaces the earlier link, or revoke it. It is created even if the email could not be delivered, so the Admin can send it again. An email that already belongs to a User cannot be invited again.
+_Avoid_: Signup, registration, invite code
