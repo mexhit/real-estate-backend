@@ -35,6 +35,10 @@ export class User {
   @Column({ type: 'enum', enum: UserRole, default: UserRole.User })
   role: UserRole;
 
+  // Where Rate Alerts are sent. Separate from the login email; never falls back to it.
+  @Column({ type: 'varchar', nullable: true })
+  rateAlertEmail: string | null;
+
   @Column({ default: true })
   isActive: boolean;
 

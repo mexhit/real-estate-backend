@@ -123,6 +123,13 @@ export class ExchangeRatesService {
     private readonly repository: Repository<ExchangeRate>,
   ) {}
 
+  private readonly recordedListeners: Array<() => void> = [];
+
+  /** Runs `listener` (not awaited) after rates were stored. */
+  onRecorded(listener: () => void): void {
+    this.recordedListeners.push(listener);
+  }
+
   async record(payload: ExchangeRatesPayload): Promise<{ stored: number }> {
     if (!payload?.source || typeof payload.source !== 'string') {
       throw new BadRequestException('source is required');
@@ -177,7 +184,19 @@ export class ExchangeRatesService {
       stored++;
     }
 
+    if (stored > 0) {
+      for (const listener of this.recordedListeners) listener();
+    }
+
     return { stored };
+  }
+
+  /** The most recent stored observation of one currency, any Rate Source. */
+  findLatest(currency: ExchangeRateCurrency): Promise<ExchangeRate | null> {
+    return this.repository.findOne({
+      where: { currency },
+      order: { fetchedAt: 'DESC', id: 'DESC' },
+    });
   }
 
   async getLatest(): Promise<LatestExchangeRates> {

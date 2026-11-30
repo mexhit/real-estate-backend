@@ -10,6 +10,7 @@ import { AuthModule } from './auth/auth.module';
 import { SettingsModule } from './settings/settings.module';
 import { JobsModule } from './jobs/jobs.module';
 import { ExchangeRatesModule } from './exchange-rates/exchange-rates.module';
+import { RateAlertsModule } from './rate-alerts/rate-alerts.module';
 import { APP_GUARD } from '@nestjs/core';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { RolesGuard } from './auth/roles.guard';
@@ -41,6 +42,7 @@ import { ScheduleModule } from '@nestjs/schedule';
     SettingsModule,
     JobsModule,
     ExchangeRatesModule,
+    RateAlertsModule,
   ],
   controllers: [AppController],
   providers: [

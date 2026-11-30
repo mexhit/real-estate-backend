@@ -135,3 +135,19 @@ _Avoid_: Permission, access level, group
 **Invitation**:
 An Admin's offer of access to one email address, sent to that address as a single-use link. The invitee opens it and chooses their own password, which turns the invitation into a User who can sign in. An Invitation expires after 7 days. An Admin can send it again, which replaces the earlier link, or revoke it. It is created even if the email could not be delivered, so the Admin can send it again. An email that already belongs to a User cannot be invited again.
 _Avoid_: Signup, registration, invite code
+
+**Rate Alert**:
+A User's standing request to be emailed when a currency's Sell Rate has moved far enough. Each User has at most one Rate Alert per currency (EUR, USD), with its own on/off switch and its own Margin, and every Rate Alert of that User is sent to the User's one Alert Address. Off until the User turns it on. Only active Users receive alerts; a deactivated User keeps their settings and gets nothing until reactivated. Fires on a rise and on a fall alike, one email per currency per firing. Turning one on needs an Alert Address and a Margin.
+_Avoid_: Notification, subscription, price alert (that would suggest property prices)
+
+**Margin**:
+The smallest move of the Sell Rate, in lek, that fires a Rate Alert. Set per Rate Alert, greater than 0 with at most 2 decimals (e.g. 0.2 or 0.3). A move of exactly the Margin fires.
+_Avoid_: Threshold, points, percentage
+
+**Alert Baseline**:
+The Sell Rate a Rate Alert measures its move against: the Sell Rate at the last alert sent, or, before any alert, the latest Sell Rate when the Rate Alert was turned on or its Margin changed. After each alert the new Sell Rate becomes the Alert Baseline, so slow drift still adds up. It only advances when the email was sent. A Baseline belongs to the Rate Source it was read from: a rate from a different Rate Source resets it silently and never fires.
+_Avoid_: Last rate, reference rate
+
+**Alert Address**:
+The email address a User chose to receive Rate Alerts at. Empty until the User sets it, never falls back to the login email, and is not verified. Enabling a Rate Alert needs one; clearing it turns all of that User's Rate Alerts off.
+_Avoid_: Notification email, login email (a different field)
